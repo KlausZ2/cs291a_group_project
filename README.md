@@ -1,81 +1,75 @@
-# Gemma 3 270M 上的 OneRec 风格推荐实验
+# OneRec-Style Recommendation with Gemma 3 270M
 
-本目录实现了一个可复现的两阶段实验，覆盖 Beauty、Sports and Outdoors、Toys and Games：
+This project benchmarks next-item recommendation with Gemma 3 270M IT on the Beauty, Sports and Outdoors, and Toys and Games subsets of Amazon Reviews 2014. It evaluates embedding-only and LoRA recommendation baselines alongside full-parameter fine-tuning with contextual soft labelling.
 
-1. 使用商品文本的冻结 Gemma embedding 做三层 Residual K-Means，得到共享的层级 Semantic ID（SID）。冲突组增加一枚消歧 token，保证 SID 与 ASIN 一一对应。
-2. Itemic-text alignment 同时训练 `SID -> 商品描述` 和 `商品描述 -> SID`。Gemma 的 262,144 个原始词表行、18 层 Transformer 均冻结；只训练新增的 itemic embedding/output 行。
-3. 推荐 SFT 使用相同的 alignment checkpoint 运行两个分支：
-   - `no_lora`：仍只训练 itemic embedding/output 行；
-   - `lora`：在上述参数之外，训练 attention 和 MLP 上的 LoRA。
-4. 在每个域的合法 SID trie 上做 constrained beam search，报告 Recall@5/10/20、NDCG@5/10/20 和 MRR，以及三域宏平均。
+## Method
 
-Gemma 3 270M 的 input embedding 和 LM output projection 是 tied weights，所以新增 itemic 行同样保持 tied；在这个模型上两者是同一个可训练张量。checkpoint 仅包含新增行与可选 LoRA，不会覆盖 `gemma-3-270m-it/`。
+1. **Semantic item IDs (SIDs).** Frozen Gemma text embeddings feed three levels of residual K-means to build a shared hierarchical SID catalog. An extra code disambiguates items with the same semantic codes, so each catalog SID identifies one ASIN.
+2. **Itemic-text alignment.** Train both SID-to-description and description-to-SID generation. The embedding-only variant freezes the original vocabulary and Transformer and updates only the added item-token rows. Gemma ties those rows across the input embedding and output projection.
+3. **Recommendation fine-tuning.** Train on chronological purchase prefixes to predict the next SID. The embedding-only and rank-8 LoRA baselines share an alignment checkpoint, training data, seed, and evaluation. The full-parameter run uses SIDs and item keywords in the history and target, then continues training with contextual soft labels.
+4. **Evaluation.** Use beam search constrained by each domain's catalog SID trie. Report Recall and NDCG at 5, 10, and 20, plus MRR and an unweighted average across domains.
 
-## 数据切分
+## Contextual Soft Labelling
 
-现有 `split_dataset.py` 使用 leave-one-out：训练序列排除最后两个交互，倒数第二个用于验证，最后一个用于测试。推荐 SFT 从训练序列构造所有 `prefix -> next item` 样本；测试历史由 train + valid 组成，不使用测试目标，避免交互泄漏。商品文本用于构造所有 catalog item 的 SID 和 alignment，这是推荐任务中可用的 side information。
+For each training prefix, use up to two substitutes from the observed next item's domain and leaf category. Candidates are ranked by title TF-IDF cosine similarity with a minimum score of 0.08.
 
-## 运行
+From the last 20 purchases, take up to five items that share a leaf category with the target. A brand, explicit Beauty scent, or explicit Sports or Toys colour affects the weights when at least two of those purchases match the target on that attribute and the attribute distinguishes the substitutes. A substitute that matches a distinguishing attribute gets a single 3× multiplier before the candidate weights are normalised.
 
-当前所需包都列在 `requirements-onerec.txt`。项目内置 LoRA，不依赖 PEFT。
+The observed SID receives weight `1 − α`, and substitute `i` receives `α × pᵢ`, where `pᵢ` is its normalised weight. If no substitute qualifies, the observed SID receives weight 1. Training uses weighted full-vocabulary cross-entropy over the SID sequences. The observed item's keyword and end-of-sequence tokens retain unit weight.
+
+### Test results
+
+The pilot compared α values of 0, 0.10, 0.20, and 0.30. The α = 0 control had the highest pilot macro Recall@10 overall, and α = 0.20 led among the positive values. The selected soft-label run continued from the two-epoch full-SFT checkpoint for one epoch on all 430,317 training prefixes.
+
+| Gemma 3 270M IT configuration | Macro Recall@10 | Macro NDCG@10 |
+| --- | ---: | ---: |
+| Full-parameter SID and keyword SFT, two epochs | 0.038524 | 0.021716 |
+| Starting checkpoint plus one contextual soft-label epoch (α = 0.20) | 0.048298 | 0.028179 |
+
+The rows differ in both training duration and objective. [Full benchmark comparison](results_12_3_noon/comparison_en.md) · [Pilot results](results_12_3_noon/alpha_selection.json) · [Test metrics](results_12_3_noon/evaluation_soft/metrics.json)
+
+## Setup
+
+Install the dependencies and run the commands from the repository root. LoRA is implemented in the project.
 
 ```bash
+python -m pip install -r requirements-onerec.txt
+```
+
+Place a local copy of `google/gemma-3-270m-it` in `gemma-3-270m-it/`. Under `data/`, provide `reviews_<domain>_5.json.gz` and `meta_<domain>.json.gz` for `Beauty`, `Sports_and_Outdoors`, and `Toys_and_Games`. The dataset, model weights, and generated checkpoints are local inputs or outputs.
+
+```bash
+python build_sequences.py
+python split_dataset.py
+python extract_metadata.py
+python prepare_onerec.py
+```
+
+The split holds out each user's penultimate purchase for validation and final purchase for testing. Training uses every next-item prefix in the remaining sequence. Test histories contain the training sequence and validation purchase. Catalog text is used to construct SIDs and train alignment.
+
+## Run the Embedding-Only and LoRA Baselines
+
+Train alignment first, then run both recommendation branches for three epochs and evaluate them on the test set.
+
+```bash
+python train_alignment.py
 bash run_onerec_experiments.sh
 ```
 
-脚本使用已有的 SID catalog 和 `outputs/alignment/best`，启动时打印该 checkpoint
-保存的 epoch 和 alignment 验证 loss。随后在完整训练集上分别训练 `rec_no_lora`
-和 `rec_lora`，每组训练 3 个 epoch，再评估测试集。首次运行前可用下文的逐步命令
-准备数据并训练 alignment checkpoint。
+The launcher reads `outputs/alignment/best` and uses PyTorch DistributedDataParallel across visible GPUs. To select four GPUs, run `CUDA_VISIBLE_DEVICES=0,1,2,3 NPROC_PER_NODE=4 bash run_onerec_experiments.sh`. The default global batches are 16 for alignment and 32 for recommendation, with gradient accumulation adjusted for the GPU count. Results go to `outputs/evaluation/comparison.md` and `outputs/evaluation/metrics.json`.
 
-脚本默认检测并使用所有可见 GPU，通过 PyTorch DDP 分别运行两个 SFT 分支
-和用户级评测。例如限定使用 4 张卡：
+To start a LoRA branch and evaluate it directly, run the individual entry points.
 
 ```bash
-CUDA_VISIBLE_DEVICES=0,1,2,3 NPROC_PER_NODE=4 bash run_onerec_experiments.sh
-```
-
-也可单独启动任一阶段：
-
-```bash
-torchrun --standalone --nproc_per_node=4 train_alignment.py
 torchrun --standalone --nproc_per_node=4 train_recommender.py \
   --alignment-checkpoint outputs/alignment/best \
-  --output-dir outputs/rec_lora --lora-rank 8
+  --output-dir outputs/rec_lora --lora-rank 8 --lora-alpha 16
+
 torchrun --standalone --nproc_per_node=4 evaluate_recommender.py \
-  --checkpoints no_lora=outputs/rec_no_lora/best lora=outputs/rec_lora/best
+  --checkpoints lora=outputs/rec_lora/best
 ```
 
-训练脚本会根据 GPU 数自动计算 gradient accumulation，保持 alignment 的
-全局 batch 为 16、推荐 SFT 的全局 batch 为 32。若每卡显存充足，可提高
-`--batch-size`，但必须保持两个推荐分支的参数一致。
-
-也可以逐步运行：
-
-```bash
-python extract_metadata.py
-python prepare_onerec.py
-python train_alignment.py
-
-python train_recommender.py \
-  --alignment-checkpoint outputs/alignment/best \
-  --output-dir outputs/rec_no_lora \
-  --lora-rank 0
-
-python train_recommender.py \
-  --alignment-checkpoint outputs/alignment/best \
-  --output-dir outputs/rec_lora \
-  --lora-rank 8 --lora-alpha 16
-
-python evaluate_recommender.py \
-  --checkpoints no_lora=outputs/rec_no_lora/best lora=outputs/rec_lora/best
-```
-
-最终比较表写入 `outputs/evaluation/comparison.md`，原始数值写入 `outputs/evaluation/metrics.json`。
-
-## 小规模 smoke test
-
-先用少量训练步验证环境和显存，再跑完整实验：
+### Smoke test
 
 ```bash
 python train_alignment.py \
@@ -84,44 +78,47 @@ python train_alignment.py \
 
 python train_recommender.py \
   --alignment-checkpoint outputs/smoke_alignment/best \
-  --output-dir outputs/smoke_no_lora \
-  --lora-rank 0 --max-steps 2 \
-  --max-train-examples-per-domain 32 \
-  --max-valid-examples-per-domain 16 --eval-max-batches 2 --num-workers 0
+  --output-dir outputs/smoke_no_lora --lora-rank 0 --max-steps 2 \
+  --max-train-examples-per-domain 32 --max-valid-examples-per-domain 16 \
+  --eval-max-batches 2 --num-workers 0
 ```
 
-完整 alignment 的文本输出需要对原始 262K 词表计算精确 softmax，因此默认 micro-batch 为 1、梯度累积为 16；推荐 SFT 的目标很短，默认 batch 为 4。显存不足时优先降低 batch，不要改动两个分支的有效 batch、训练样本或训练步数，否则比较不再公平。
+## Run the Contextual Soft-Label Continuation
 
-## 12.2 联合优化实验
+For full-parameter SID and keyword SFT, provide `data/grlm_keywords/<domain>.json` with five keywords per catalog ASIN. To build the parent checkpoint, run the full-SFT launcher with `ALIGNMENT_CHECKPOINT` set to a local alignment checkpoint. [Full-SFT launcher](resluts_12_3/run_full_sft.sh)
 
-12.2 的 embedding-only 实验最后保存了第 4 轮，日志中的验证 loss 为 2.6702。用该权重对去重的 847 个验证商品复评，SID → 商品描述和描述 → SID 的逐 token 交叉熵分别为 3.0097 和 2.3316。全词表贪心预测完整 SID 命中 2/847。
+Prepare the prefix-specific labels from the local catalog metadata and training split. Set `FULL_SFT_CHECKPOINT` to the full-SFT checkpoint directory before running the two-GPU example below.
+
+```bash
+python -m results_12_3_noon.prepare
+
+torchrun --standalone --nproc_per_node=2 -m results_12_3_noon.train \
+  --checkpoint "$FULL_SFT_CHECKPOINT" --output outputs/contextual_soft \
+  --alpha 0.20 --micro 48 --global-batch 192 --valid-limit 2048 \
+  --save --final-only
+
+torchrun --standalone --nproc_per_node=2 evaluate_recommender.py \
+  --checkpoints soft_sft=outputs/contextual_soft/checkpoint --split test \
+  --output-dir outputs/contextual_soft_evaluation
+```
+
+The continuation trains for one epoch at a learning rate of `2e-5`. The global batch must be divisible by the number of GPUs times the per-GPU micro-batch. [Recorded training configuration](results_12_3_noon/full_train_soft/config.json)
+
+## Joint SID and LoRA Alignment
+
+The December 2 joint experiment starts from the embedding-only checkpoint at `weights/12_02_5epoch_align_only` and trains SID rows and rank-8 attention and MLP adapters for five epochs. The peak learning rates are `1e-4` for the SID rows and `2e-4` for LoRA. The auxiliary semantic-code loss has weight 0.1 and uses the final description-prompt hidden state to predict each of the three semantic codes.
 
 ```bash
 bash run_alignment_12_02.sh --joint
-```
 
-脚本从 `weights/12_02_5epoch_align_only` 初始化商品 token，在 Gemma 各层 attention 和 MLP 中加入 rank 8 的 LoRA。Gemma 同时负责编码商品描述和自回归生成。可训练参数从 508,800 增至 2,407,296。独立的峰值学习率分别为 SID 行 `1e-4`、LoRA `2e-4`。默认每卡 batch 为 4，使用所有可见 GPU，训练 5 个联合 epoch。每轮完成后原子更新 `weights/12_02_5epoch_align_joint`，日志保存在 `outputs/12_02_5epoch_align_joint/train.log`。
-
-训练保留双向、全词表的生成交叉熵。在描述 → SID 样本上，额外用描述提示末尾的隐藏状态预测三个语义码。每层用对应的 SID embedding 行作为候选，分别计算交叉熵。辅助损失在三层上取平均，在整个 batch 上按样本归一化，系数为 `0.1`。离线 catalog 提供固定标签，消歧码参与完整 SID 生成。
-
-可选的两组对照使用相同的第 4 轮权重、数据、SID 学习率和更新步数。第一组继续只训练 SID 行，第二组加入 LoRA。将第二组与完整联合方案比较，可以检验辅助监督的增益。
-
-```bash
 LORA_RANK=0 CODE_LOSS_WEIGHT=0 RUN_SUFFIX=sid_control bash run_alignment_12_02.sh --joint
 CODE_LOSS_WEIGHT=0 RUN_SUFFIX=lora_only bash run_alignment_12_02.sh --joint
 ```
 
-训练日志的 `joint_objective` 包含辅助损失。启动时先评估联合训练的初始权重，此后每轮报告 `validation_loss`、`sid_to_text_nll`、`text_to_sid_nll` 和 `sid_exact_match`。从 12.3 起，对齐验证的总交叉熵按全部目标 token 数归一化，两个方向的 NLL 各按本方向的目标 token 数归一化。`sid_exact_match` 要求整条 SID 的每个位置都在全词表取最大值时命中。推荐 SFT 默认评估各域选定的全部验证用户，显式设置批次上限时从各域轮流取样。推荐 SFT 的 `--lora-rank 0` 会冻结并使用已学的适配器，`--lora-rank 8 --lora-alpha 16` 会继续训练它们。
+The joint run updates `weights/12_02_5epoch_align_joint` after each epoch. Validation reports token-normalised NLL for both alignment directions and exact SID match under full-vocabulary greedy decoding. With a joint checkpoint, recommendation SFT freezes and uses the learned adapters at `--lora-rank 0` or continues training them at `--lora-rank 8 --lora-alpha 16`.
 
-## 方法对应关系
+## References
 
-- OpenOneRec 的 itemic tokens：本实现为三层 Residual K-Means SID。
-- Stage 1 Itemic-Text Alignment：双向 caption/SID alignment，冻结原模型。
-- 推荐 SFT：chronological history SID 到 next-item SID。
-- 对照变量：唯一变化是 LoRA rank 从 0 变为 8；初始化 alignment checkpoint、数据、seed、训练轮数和评测完全相同。
-
-参考：
-
-- [OpenOneRec](https://github.com/Kuaishou-OneRec/OpenOneRec)
-- [OpenOneRec Technical Report](https://arxiv.org/abs/2512.24762)
+- [OpenOneRec implementation](https://github.com/Kuaishou-OneRec/OpenOneRec)
+- [OpenOneRec technical report](https://arxiv.org/abs/2512.24762)
 - [OneRec-Think](https://arxiv.org/abs/2510.11639)
