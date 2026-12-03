@@ -1,0 +1,39 @@
+{
+  "parent": "/data2/zhzklaus/cs291a/resluts_12_3/full_sft_20261203T104406Z_TzTb9a/.best-5u0igja9",
+  "domains": [
+    "Beauty",
+    "Sports_and_Outdoors",
+    "Toys_and_Games"
+  ],
+  "alphas": [
+    0.0,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "selection_order": [
+    "macro Recall@10",
+    "macro NDCG@10",
+    "smaller alpha"
+  ],
+  "pilot_train_per_domain": 4096,
+  "pilot_valid_per_domain": 2048,
+  "seed": 42,
+  "full_train": 430317,
+  "full_epochs": 1,
+  "lr": 2e-05,
+  "global_batch": 192,
+  "full_train_gpus": [
+    2,
+    3
+  ],
+  "formal_candidates": "positive alpha only",
+  "full_train_output": "full_train_soft",
+  "per_gpu_batch": 48,
+  "accumulation_steps": 2,
+  "alpha_definition": "total substitute probability mass on the SID loss; observed keywords retain unit weight",
+  "candidate_rule": "At most two same-domain, same-leaf products with title TF-IDF cosine >= 0.08",
+  "context_rule": "From the last 20 items take up to five sharing a leaf with the target. Two observations of a matching brand, explicit Beauty scent, or explicit Sports/Toys color give candidates one 3x multiplier if the attribute distinguishes them; then normalize.",
+  "no_candidate": "100% observed product",
+  "ranking": "domain-constrained SID beam search, beam width 20"
+}

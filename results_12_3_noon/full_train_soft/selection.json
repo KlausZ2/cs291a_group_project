@@ -1,0 +1,23 @@
+{
+  "alpha": 0.2,
+  "overall_winner": 0,
+  "selection": "Highest macro Recall@10 among positive alphas; macro NDCG@10 breaks ties",
+  "pilot_validation": {
+    "mrr": 0.026586681617395722,
+    "Recall@5": 0.038248697916666664,
+    "NDCG@5": 0.02663514590352076,
+    "Recall@10": 0.055989583333333336,
+    "NDCG@10": 0.032318104243086905,
+    "Recall@20": 0.07666015625,
+    "NDCG@20": 0.03755131854172842
+  },
+  "domains": [
+    "Beauty",
+    "Sports_and_Outdoors",
+    "Toys_and_Games"
+  ],
+  "gpus": [
+    2,
+    3
+  ]
+}

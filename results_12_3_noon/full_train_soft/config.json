@@ -1,0 +1,43 @@
+{
+  "stage": "recommendation_sft",
+  "mode": "full_finetune",
+  "catalog": "/data2/zhzklaus/cs291a/artifacts/onerec/catalog.json",
+  "parent_checkpoint": "/data2/zhzklaus/cs291a/resluts_12_3/full_sft_20261203T104406Z_TzTb9a/.best-5u0igja9",
+  "parent_step": 4484,
+  "trainable_parameters": {
+    "trainable": 268606976,
+    "total_loaded": 268606976,
+    "fraction": 1.0,
+    "lora_layers": 0
+  },
+  "world_size": 2,
+  "effective_global_batch_size": 192,
+  "train_examples_by_domain": {
+    "Beauty": 131413,
+    "Sports_and_Outdoors": 189543,
+    "Toys_and_Games": 109361
+  },
+  "arguments": {
+    "checkpoint": "/data2/zhzklaus/cs291a/resluts_12_3/full_sft_20261203T104406Z_TzTb9a/.best-5u0igja9",
+    "output": "/data2/zhzklaus/cs291a/results_12_3_noon/full_train_soft",
+    "alpha": 0.2,
+    "train_limit": 0,
+    "valid_limit": 2048,
+    "micro": 48,
+    "global_batch": 192,
+    "lr": 2e-05,
+    "domains": [
+      "Beauty",
+      "Sports_and_Outdoors",
+      "Toys_and_Games"
+    ],
+    "save": true,
+    "final_only": true,
+    "keywords_dir": "data/grlm_keywords",
+    "seed": 42,
+    "max_history": 20,
+    "epochs": 1
+  },
+  "precision": "BF16 autocast with FP32 master weights and AdamW states",
+  "objective": "Exact weighted full-vocabulary SID sequence CE plus true-item keyword and EOS CE"
+}

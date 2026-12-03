@@ -1,0 +1,10 @@
+torch>=2.3
+transformers>=4.55
+accelerate>=1.0
+safetensors>=0.4
+numpy>=1.21
+scikit-learn>=1.0
+matplotlib
+nbformat>=5
+nbconvert>=6
+ipykernel

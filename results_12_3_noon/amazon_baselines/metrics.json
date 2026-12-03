@@ -1,0 +1,859 @@
+{
+  "batch_size": 192,
+  "recommendation_epochs": 3,
+  "evaluated_epoch": 3,
+  "max_history": 20,
+  "seed": 42,
+  "domains": {
+    "Beauty": 22363,
+    "Sports and Outdoors": 35598,
+    "Toys and Games": 19412
+  },
+  "results": {
+    "TIGER": {
+      "Beauty": {
+        "metrics_file": "runs/TIGER/Beauty/metrics.json",
+        "model": "TIGER",
+        "domain": "Beauty",
+        "genrec_revision": "616ea3e59d577673dca2c07f838bf29439e3184e",
+        "batch_size": 192,
+        "epochs": 3,
+        "selected_epoch": 3,
+        "best_validation_epoch": 3,
+        "seed": 42,
+        "max_history": 20,
+        "parameters": 4846848,
+        "trainable_parameters": 4846848,
+        "catalog_items": 12101,
+        "train_examples": 131413,
+        "smoke": false,
+        "tokenizer": {
+          "encoder": "sentence-transformers/sentence-t5-xl",
+          "encoder_revision": "92e07434e0b0e93b36dd780c47c9b48d32fbcdaa",
+          "batch_size": 192,
+          "epochs": 5,
+          "optimizer": "AdamW",
+          "learning_rate": 0.0001,
+          "feature_scaling": "centered, global RMS 0.1",
+          "code_usage_by_epoch": [
+            [
+              108,
+              114,
+              132
+            ],
+            [
+              124,
+              129,
+              110
+            ],
+            [
+              115,
+              108,
+              100
+            ],
+            [
+              94,
+              77,
+              71
+            ],
+            [
+              91,
+              70,
+              65
+            ]
+          ],
+          "final_code_usage": [
+            256,
+            256,
+            256
+          ],
+          "codebook_fit": "residual mini-batch k-means on catalog encoder latents before and after training",
+          "largest_collision_group": 3
+        },
+        "training": [
+          {
+            "epoch": 1,
+            "updates": 685,
+            "train_loss": 3.8640466981957644,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.01052234853424869,
+              "Recall@5": 0.015,
+              "NDCG@5": 0.00937114779719848,
+              "Recall@10": 0.033,
+              "NDCG@10": 0.014976469093796449,
+              "Recall@20": 0.045,
+              "NDCG@20": 0.017956691602717997
+            }
+          },
+          {
+            "epoch": 2,
+            "updates": 685,
+            "train_loss": 3.024606346023605,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.016694099933863865,
+              "Recall@5": 0.024,
+              "NDCG@5": 0.016146027561788807,
+              "Recall@10": 0.0345,
+              "NDCG@10": 0.019477280527306153,
+              "Recall@20": 0.0595,
+              "NDCG@20": 0.025795361218707603
+            }
+          },
+          {
+            "epoch": 3,
+            "updates": 685,
+            "train_loss": 2.7562246505292474,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.015563032186252001,
+              "Recall@5": 0.0265,
+              "NDCG@5": 0.01576744644602885,
+              "Recall@10": 0.0405,
+              "NDCG@10": 0.020240808423563135,
+              "Recall@20": 0.0625,
+              "NDCG@20": 0.025768636020355524
+            }
+          }
+        ],
+        "test": {
+          "users": 22363,
+          "mrr": 0.011224670769272856,
+          "Recall@5": 0.016589902964718507,
+          "NDCG@5": 0.010419650938651945,
+          "Recall@10": 0.029781335241246702,
+          "NDCG@10": 0.014674843470882734,
+          "Recall@20": 0.04565577069266199,
+          "NDCG@20": 0.01864082310757809
+        },
+        "wall_seconds": 153.59777854382992
+      },
+      "Sports and Outdoors": {
+        "metrics_file": "runs/TIGER/Sports_and_Outdoors/metrics.json",
+        "model": "TIGER",
+        "domain": "Sports_and_Outdoors",
+        "genrec_revision": "616ea3e59d577673dca2c07f838bf29439e3184e",
+        "batch_size": 192,
+        "epochs": 3,
+        "selected_epoch": 3,
+        "best_validation_epoch": 2,
+        "seed": 42,
+        "max_history": 20,
+        "parameters": 4846848,
+        "trainable_parameters": 4846848,
+        "catalog_items": 18357,
+        "train_examples": 189543,
+        "smoke": false,
+        "tokenizer": {
+          "encoder": "sentence-transformers/sentence-t5-xl",
+          "encoder_revision": "92e07434e0b0e93b36dd780c47c9b48d32fbcdaa",
+          "batch_size": 192,
+          "epochs": 5,
+          "optimizer": "AdamW",
+          "learning_rate": 0.0001,
+          "feature_scaling": "centered, global RMS 0.1",
+          "code_usage_by_epoch": [
+            [
+              172,
+              171,
+              171
+            ],
+            [
+              148,
+              125,
+              105
+            ],
+            [
+              131,
+              89,
+              67
+            ],
+            [
+              109,
+              76,
+              61
+            ],
+            [
+              107,
+              69,
+              66
+            ]
+          ],
+          "final_code_usage": [
+            256,
+            256,
+            256
+          ],
+          "codebook_fit": "residual mini-batch k-means on catalog encoder latents before and after training",
+          "largest_collision_group": 14
+        },
+        "training": [
+          {
+            "epoch": 1,
+            "updates": 988,
+            "train_loss": 3.85713037411036,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.005209464707549074,
+              "Recall@5": 0.0065,
+              "NDCG@5": 0.004413797397916089,
+              "Recall@10": 0.011,
+              "NDCG@10": 0.005884736359127244,
+              "Recall@20": 0.024,
+              "NDCG@20": 0.00910931729447329
+            }
+          },
+          {
+            "epoch": 2,
+            "updates": 988,
+            "train_loss": 3.1645517112212005,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.008322613701657818,
+              "Recall@5": 0.0135,
+              "NDCG@5": 0.007801824355271874,
+              "Recall@10": 0.026,
+              "NDCG@10": 0.011692631903448313,
+              "Recall@20": 0.0375,
+              "NDCG@20": 0.014658736198296461
+            }
+          },
+          {
+            "epoch": 3,
+            "updates": 988,
+            "train_loss": 2.930071276702384,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.009998506915341281,
+              "Recall@5": 0.0145,
+              "NDCG@5": 0.009431579958722087,
+              "Recall@10": 0.024,
+              "NDCG@10": 0.012546120456279872,
+              "Recall@20": 0.0375,
+              "NDCG@20": 0.01593168779437594
+            }
+          }
+        ],
+        "test": {
+          "users": 35598,
+          "mrr": 0.007947234695184845,
+          "Recall@5": 0.01168604977807742,
+          "NDCG@5": 0.0075755930941574755,
+          "Recall@10": 0.019270745547502667,
+          "NDCG@10": 0.01002446464494526,
+          "Recall@20": 0.029299398842631608,
+          "NDCG@20": 0.012568532688948152
+        },
+        "wall_seconds": 200.94065892323852
+      },
+      "Toys and Games": {
+        "metrics_file": "runs/TIGER/Toys_and_Games/metrics.json",
+        "model": "TIGER",
+        "domain": "Toys_and_Games",
+        "genrec_revision": "616ea3e59d577673dca2c07f838bf29439e3184e",
+        "batch_size": 192,
+        "epochs": 3,
+        "selected_epoch": 3,
+        "best_validation_epoch": 3,
+        "seed": 42,
+        "max_history": 20,
+        "parameters": 4846848,
+        "trainable_parameters": 4846848,
+        "catalog_items": 11924,
+        "train_examples": 109361,
+        "smoke": false,
+        "tokenizer": {
+          "encoder": "sentence-transformers/sentence-t5-xl",
+          "encoder_revision": "92e07434e0b0e93b36dd780c47c9b48d32fbcdaa",
+          "batch_size": 192,
+          "epochs": 5,
+          "optimizer": "AdamW",
+          "learning_rate": 0.0001,
+          "feature_scaling": "centered, global RMS 0.1",
+          "code_usage_by_epoch": [
+            [
+              180,
+              198,
+              178
+            ],
+            [
+              148,
+              127,
+              120
+            ],
+            [
+              113,
+              110,
+              82
+            ],
+            [
+              111,
+              86,
+              58
+            ],
+            [
+              90,
+              78,
+              58
+            ]
+          ],
+          "final_code_usage": [
+            256,
+            256,
+            256
+          ],
+          "codebook_fit": "residual mini-batch k-means on catalog encoder latents before and after training",
+          "largest_collision_group": 7
+        },
+        "training": [
+          {
+            "epoch": 1,
+            "updates": 570,
+            "train_loss": 4.1623979297921565,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.006228519710853302,
+              "Recall@5": 0.01,
+              "NDCG@5": 0.006323465818787766,
+              "Recall@10": 0.016,
+              "NDCG@10": 0.008235780689333264,
+              "Recall@20": 0.022,
+              "NDCG@20": 0.009696855772870232
+            }
+          },
+          {
+            "epoch": 2,
+            "updates": 570,
+            "train_loss": 3.3314892877716917,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.007699466729091341,
+              "Recall@5": 0.011,
+              "NDCG@5": 0.0068501396599967655,
+              "Recall@10": 0.0195,
+              "NDCG@10": 0.009579893863482784,
+              "Recall@20": 0.036,
+              "NDCG@20": 0.013718709893619707
+            }
+          },
+          {
+            "epoch": 3,
+            "updates": 570,
+            "train_loss": 3.0042073956895052,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.009975200004244122,
+              "Recall@5": 0.015,
+              "NDCG@5": 0.009462383114544516,
+              "Recall@10": 0.0265,
+              "NDCG@10": 0.013261254134975461,
+              "Recall@20": 0.037,
+              "NDCG@20": 0.015893479025563827
+            }
+          }
+        ],
+        "test": {
+          "users": 19412,
+          "mrr": 0.007395345163439999,
+          "Recall@5": 0.011745312178034206,
+          "NDCG@5": 0.007150111477135486,
+          "Recall@10": 0.018802802390274057,
+          "NDCG@10": 0.009414300645686012,
+          "Recall@20": 0.031063259839274677,
+          "NDCG@20": 0.012478895279784706
+        },
+        "wall_seconds": 129.82570410519838
+      },
+      "Macro average": {
+        "test": {
+          "Recall@5": 0.013340421640276712,
+          "Recall@10": 0.022618294393007807,
+          "Recall@20": 0.035339476458189426,
+          "NDCG@5": 0.008381785169981636,
+          "NDCG@10": 0.01137120292050467,
+          "NDCG@20": 0.014562750358770317,
+          "mrr": 0.008855750209299233
+        }
+      }
+    },
+    "SASRec": {
+      "Beauty": {
+        "metrics_file": "runs/SASRec/Beauty/metrics.json",
+        "model": "SASRec",
+        "domain": "Beauty",
+        "genrec_revision": "616ea3e59d577673dca2c07f838bf29439e3184e",
+        "batch_size": 192,
+        "epochs": 3,
+        "selected_epoch": 3,
+        "seed": 42,
+        "max_history": 20,
+        "parameters": 632100,
+        "trainable_parameters": 632100,
+        "catalog_items": 12101,
+        "train_examples": 131413,
+        "smoke": false,
+        "tokenizer": null,
+        "training": [
+          {
+            "epoch": 1,
+            "updates": 685,
+            "train_loss": 1.2467702015782305,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.006002060592056722,
+              "Recall@5": 0.0075,
+              "NDCG@5": 0.004913797397916088,
+              "Recall@10": 0.017,
+              "NDCG@10": 0.008017145313232634,
+              "Recall@20": 0.0265,
+              "NDCG@20": 0.01037847436342563
+            }
+          },
+          {
+            "epoch": 2,
+            "updates": 685,
+            "train_loss": 1.156388042849642,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.008952241435465118,
+              "Recall@5": 0.012,
+              "NDCG@5": 0.008138026957355786,
+              "Recall@10": 0.022,
+              "NDCG@10": 0.011338924722394068,
+              "Recall@20": 0.033,
+              "NDCG@20": 0.01412429736984367
+            }
+          },
+          {
+            "epoch": 3,
+            "updates": 685,
+            "train_loss": 1.0898567398202612,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.010785835558919925,
+              "Recall@5": 0.0145,
+              "NDCG@5": 0.010356333463132398,
+              "Recall@10": 0.023,
+              "NDCG@10": 0.012992994200347656,
+              "Recall@20": 0.0355,
+              "NDCG@20": 0.016031517311773987
+            }
+          }
+        ],
+        "test": {
+          "users": 22363,
+          "mrr": 0.005495865721087779,
+          "Recall@5": 0.00804900952466127,
+          "NDCG@5": 0.005094613094392888,
+          "Recall@10": 0.013459732594016904,
+          "NDCG@10": 0.006829160449119076,
+          "Recall@20": 0.023342127621517685,
+          "NDCG@20": 0.009304863346056543
+        },
+        "wall_seconds": 43.42334200441837
+      },
+      "Sports and Outdoors": {
+        "metrics_file": "runs/SASRec/Sports_and_Outdoors/metrics.json",
+        "model": "SASRec",
+        "domain": "Sports_and_Outdoors",
+        "genrec_revision": "616ea3e59d577673dca2c07f838bf29439e3184e",
+        "batch_size": 192,
+        "epochs": 3,
+        "selected_epoch": 3,
+        "best_validation_epoch": 2,
+        "seed": 42,
+        "max_history": 20,
+        "parameters": 944900,
+        "trainable_parameters": 944900,
+        "catalog_items": 18357,
+        "train_examples": 189543,
+        "smoke": false,
+        "tokenizer": null,
+        "training": [
+          {
+            "epoch": 1,
+            "updates": 988,
+            "train_loss": 1.256544359327435,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.00585905141470157,
+              "Recall@5": 0.0085,
+              "NDCG@5": 0.0053969182377587846,
+              "Recall@10": 0.0135,
+              "NDCG@10": 0.006996237943294208,
+              "Recall@20": 0.026,
+              "NDCG@20": 0.010081885490576096
+            }
+          },
+          {
+            "epoch": 2,
+            "updates": 988,
+            "train_loss": 1.191204634304617,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.0056246185896147195,
+              "Recall@5": 0.009,
+              "NDCG@5": 0.005544727151487546,
+              "Recall@10": 0.014,
+              "NDCG@10": 0.007104493091954857,
+              "Recall@20": 0.023,
+              "NDCG@20": 0.00935436199711498
+            }
+          },
+          {
+            "epoch": 3,
+            "updates": 988,
+            "train_loss": 1.1778842729618082,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.005542095149003043,
+              "Recall@5": 0.0075,
+              "NDCG@5": 0.00513596246883358,
+              "Recall@10": 0.013,
+              "NDCG@10": 0.006927081048777795,
+              "Recall@20": 0.0195,
+              "NDCG@20": 0.008564495873847175
+            }
+          }
+        ],
+        "test": {
+          "users": 35598,
+          "mrr": 0.004502706880970165,
+          "Recall@5": 0.006180122478790943,
+          "NDCG@5": 0.0043021269315423275,
+          "Recall@10": 0.009101634923310299,
+          "NDCG@10": 0.005229664580926521,
+          "Recall@20": 0.015787403786729593,
+          "NDCG@20": 0.006903955298451791
+        },
+        "wall_seconds": 42.90768085047603
+      },
+      "Toys and Games": {
+        "metrics_file": "runs/SASRec/Toys_and_Games/metrics.json",
+        "model": "SASRec",
+        "domain": "Toys_and_Games",
+        "genrec_revision": "616ea3e59d577673dca2c07f838bf29439e3184e",
+        "batch_size": 192,
+        "epochs": 3,
+        "selected_epoch": 3,
+        "seed": 42,
+        "max_history": 20,
+        "parameters": 623250,
+        "trainable_parameters": 623250,
+        "catalog_items": 11924,
+        "train_examples": 109361,
+        "smoke": false,
+        "tokenizer": null,
+        "training": [
+          {
+            "epoch": 1,
+            "updates": 570,
+            "train_loss": 1.3033001081281261,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.0027148922048883346,
+              "Recall@5": 0.004,
+              "NDCG@5": 0.002355159313011154,
+              "Recall@10": 0.0075,
+              "NDCG@10": 0.0034464889908808497,
+              "Recall@20": 0.014,
+              "NDCG@20": 0.005124496733112777
+            }
+          },
+          {
+            "epoch": 2,
+            "updates": 570,
+            "train_loss": 1.2373686689039054,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.004552436839046747,
+              "Recall@5": 0.007,
+              "NDCG@5": 0.004550920954623178,
+              "Recall@10": 0.009,
+              "NDCG@10": 0.005196721210507837,
+              "Recall@20": 0.017,
+              "NDCG@20": 0.0071749663979897155
+            }
+          },
+          {
+            "epoch": 3,
+            "updates": 570,
+            "train_loss": 1.2001103284077506,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.005649050203752216,
+              "Recall@5": 0.0085,
+              "NDCG@5": 0.005657874344253005,
+              "Recall@10": 0.013,
+              "NDCG@10": 0.007095770367527843,
+              "Recall@20": 0.0185,
+              "NDCG@20": 0.008457476950516843
+            }
+          }
+        ],
+        "test": {
+          "users": 19412,
+          "mrr": 0.003742327648881972,
+          "Recall@5": 0.004636307438697713,
+          "NDCG@5": 0.0033519821418126817,
+          "Recall@10": 0.007624150010302906,
+          "NDCG@10": 0.004297311691115828,
+          "Recall@20": 0.013908922316093138,
+          "NDCG@20": 0.005885258294216879
+        },
+        "wall_seconds": 40.533020835369825
+      },
+      "Macro average": {
+        "test": {
+          "Recall@5": 0.0062884798140499755,
+          "Recall@10": 0.010061839175876703,
+          "Recall@20": 0.01767948457478014,
+          "NDCG@5": 0.004249574055915966,
+          "NDCG@10": 0.005452045573720474,
+          "NDCG@20": 0.007364692312908404,
+          "mrr": 0.004580300083646639
+        }
+      }
+    },
+    "HSTU": {
+      "Beauty": {
+        "metrics_file": "runs/HSTU/Beauty/metrics.json",
+        "model": "HSTU",
+        "domain": "Beauty",
+        "genrec_revision": "616ea3e59d577673dca2c07f838bf29439e3184e",
+        "batch_size": 192,
+        "epochs": 3,
+        "selected_epoch": 3,
+        "seed": 42,
+        "max_history": 20,
+        "parameters": 993280,
+        "trainable_parameters": 993280,
+        "catalog_items": 12101,
+        "train_examples": 131413,
+        "smoke": false,
+        "tokenizer": null,
+        "training": [
+          {
+            "epoch": 1,
+            "updates": 685,
+            "train_loss": 6.391392499220016,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.005627900621050776,
+              "Recall@5": 0.009,
+              "NDCG@5": 0.00523402424049139,
+              "Recall@10": 0.014,
+              "NDCG@10": 0.0069255722039254265,
+              "Recall@20": 0.027,
+              "NDCG@20": 0.010173739189004653
+            }
+          },
+          {
+            "epoch": 2,
+            "updates": 685,
+            "train_loss": 5.643407140085075,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.009887687188112886,
+              "Recall@5": 0.0145,
+              "NDCG@5": 0.008948458781310377,
+              "Recall@10": 0.028,
+              "NDCG@10": 0.013422930696681793,
+              "Recall@20": 0.0395,
+              "NDCG@20": 0.016316988115895645
+            }
+          },
+          {
+            "epoch": 3,
+            "updates": 685,
+            "train_loss": 5.208825420620487,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.01718552515381076,
+              "Recall@5": 0.027,
+              "NDCG@5": 0.017433928258964577,
+              "Recall@10": 0.038,
+              "NDCG@10": 0.02097414194200924,
+              "Recall@20": 0.0595,
+              "NDCG@20": 0.026330187195458783
+            }
+          }
+        ],
+        "test": {
+          "users": 22363,
+          "mrr": 0.009275482436825761,
+          "Recall@5": 0.014175200107320127,
+          "NDCG@5": 0.008449421672528578,
+          "Recall@10": 0.025756830478916068,
+          "NDCG@10": 0.012148746042416664,
+          "Recall@20": 0.0431516343961007,
+          "NDCG@20": 0.01651377341068239
+        },
+        "wall_seconds": 65.6578337661922
+      },
+      "Sports and Outdoors": {
+        "metrics_file": "runs/HSTU/Sports_and_Outdoors/metrics.json",
+        "model": "HSTU",
+        "domain": "Sports_and_Outdoors",
+        "genrec_revision": "616ea3e59d577673dca2c07f838bf29439e3184e",
+        "batch_size": 192,
+        "epochs": 3,
+        "selected_epoch": 3,
+        "seed": 42,
+        "max_history": 20,
+        "parameters": 1393664,
+        "trainable_parameters": 1393664,
+        "catalog_items": 18357,
+        "train_examples": 189543,
+        "smoke": false,
+        "tokenizer": null,
+        "training": [
+          {
+            "epoch": 1,
+            "updates": 988,
+            "train_loss": 6.401185351081285,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.0046341956654456645,
+              "Recall@5": 0.009,
+              "NDCG@5": 0.005257097203784327,
+              "Recall@10": 0.0105,
+              "NDCG@10": 0.005743448233563194,
+              "Recall@20": 0.016,
+              "NDCG@20": 0.0071360837772886515
+            }
+          },
+          {
+            "epoch": 2,
+            "updates": 988,
+            "train_loss": 5.877668919453633,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.00468040054201045,
+              "Recall@5": 0.007,
+              "NDCG@5": 0.004388930695573495,
+              "Recall@10": 0.0115,
+              "NDCG@10": 0.0058335159169504575,
+              "Recall@20": 0.02,
+              "NDCG@20": 0.007983157828553453
+            }
+          },
+          {
+            "epoch": 3,
+            "updates": 988,
+            "train_loss": 5.723289042591919,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.007057548883864674,
+              "Recall@5": 0.0115,
+              "NDCG@5": 0.00679059783687412,
+              "Recall@10": 0.0195,
+              "NDCG@10": 0.009476453870914862,
+              "Recall@20": 0.028,
+              "NDCG@20": 0.011689723669647724
+            }
+          }
+        ],
+        "test": {
+          "users": 35598,
+          "mrr": 0.005090840416365278,
+          "Recall@5": 0.007135232316422271,
+          "NDCG@5": 0.00451623777543108,
+          "Recall@10": 0.013090623068711725,
+          "NDCG@10": 0.006453215496518015,
+          "Recall@20": 0.02216416652620934,
+          "NDCG@20": 0.008735590005699253
+        },
+        "wall_seconds": 82.50915833190084
+      },
+      "Toys and Games": {
+        "metrics_file": "runs/HSTU/Toys_and_Games/metrics.json",
+        "model": "HSTU",
+        "domain": "Toys_and_Games",
+        "genrec_revision": "616ea3e59d577673dca2c07f838bf29439e3184e",
+        "batch_size": 192,
+        "epochs": 3,
+        "selected_epoch": 3,
+        "best_validation_epoch": 1,
+        "seed": 42,
+        "max_history": 20,
+        "parameters": 981952,
+        "trainable_parameters": 981952,
+        "catalog_items": 11924,
+        "train_examples": 109361,
+        "smoke": false,
+        "tokenizer": null,
+        "training": [
+          {
+            "epoch": 1,
+            "updates": 570,
+            "train_loss": 6.714097690218634,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.0068113231432310375,
+              "Recall@5": 0.0115,
+              "NDCG@5": 0.007472178133165222,
+              "Recall@10": 0.0145,
+              "NDCG@10": 0.008432175423109896,
+              "Recall@20": 0.0195,
+              "NDCG@20": 0.009642900327505118
+            }
+          },
+          {
+            "epoch": 2,
+            "updates": 570,
+            "train_loss": 6.068748228344656,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.00488852993411817,
+              "Recall@5": 0.005,
+              "NDCG@5": 0.004039694436225425,
+              "Recall@10": 0.009,
+              "NDCG@10": 0.005256453214818634,
+              "Recall@20": 0.019,
+              "NDCG@20": 0.0078013388513127275
+            }
+          },
+          {
+            "epoch": 3,
+            "updates": 570,
+            "train_loss": 5.990305044760015,
+            "validation": {
+              "users": 2000,
+              "mrr": 0.00416588663529453,
+              "Recall@5": 0.007,
+              "NDCG@5": 0.004028738329731205,
+              "Recall@10": 0.0125,
+              "NDCG@10": 0.005796005868454771,
+              "Recall@20": 0.018,
+              "NDCG@20": 0.007159863070454925
+            }
+          }
+        ],
+        "test": {
+          "users": 19412,
+          "mrr": 0.003026244737074877,
+          "Recall@5": 0.005048423655470843,
+          "NDCG@5": 0.002778974999390273,
+          "Recall@10": 0.009015042241912219,
+          "NDCG@10": 0.004060332127316689,
+          "Recall@20": 0.015505872656089017,
+          "NDCG@20": 0.005696855045179835
+        },
+        "wall_seconds": 51.21655607223511
+      },
+      "Macro average": {
+        "test": {
+          "Recall@5": 0.008786285359737746,
+          "Recall@10": 0.01595416526318,
+          "Recall@20": 0.026940557859466353,
+          "NDCG@5": 0.0052482114824499776,
+          "NDCG@10": 0.007554097888750455,
+          "NDCG@20": 0.010315406153853826,
+          "mrr": 0.005797522530088639
+        }
+      }
+    }
+  }
+}
